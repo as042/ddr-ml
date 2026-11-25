@@ -1,5 +1,6 @@
 [workspace]
-members = ["footing"]
+members = ["footing", "footing-py"]
+default-members = [".", "footing"]
 
 [package]
 name = "ddr-trainer"
