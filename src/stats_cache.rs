@@ -288,8 +288,9 @@ mod tests {
     #[test]
     fn fingerprints_all_the_analyzer() {
         // Every analyzer file must be listed, each under the path it's included from.
-        let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
-        let mut expected: Vec<String> = ["sim_loader.rs", "chart_analyzer.rs", "stats_cache.rs"].map(String::from).into();
+        // They're the footing crate's, and analyzer_fingerprint adds this file to them.
+        let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("footing/src");
+        let mut expected: Vec<String> = ["sim_loader.rs", "chart_analyzer.rs"].map(String::from).into();
         let mut folders = vec![src.join("chart_analyzer")];
         while let Some(folder) = folders.pop() {
             for entry in fs::read_dir(folder).unwrap() {
@@ -302,10 +303,10 @@ mod tests {
             }
         }
         expected.sort();
-        let mut listed: Vec<String> = FINGERPRINTED.iter().map(|(path, _)| path.to_string()).collect();
+        let mut listed: Vec<String> = ddr_footing::SOURCES.iter().map(|(path, _)| path.to_string()).collect();
         listed.sort();
         assert_eq!(listed, expected);
-        for (path, source) in FINGERPRINTED {
+        for (path, source) in ddr_footing::SOURCES {
             assert_eq!(fs::read_to_string(src.join(path)).unwrap(), source, "{path}");
         }
     }

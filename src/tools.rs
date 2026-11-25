@@ -16,19 +16,21 @@ use burn::prelude::*;
 use serde::{Deserialize, Serialize};
 
 use crate::chart_analyzer::{
-    AnalyzedSegment, COSTS, ChartStatistics, Costs, Foot, FootedSegment, MAX_COST, SETTINGS, Settings, Source,
-    Technique, analyze_chart, analyze_singles, foot_arrows, foot_chart, footing_segments,
+    COSTS, ChartStatistics, Costs, Foot, FootedSegment, Settings, Source, Technique, analyze_singles, foot_arrows, foot_chart,
+    footing_segments,
 };
 #[cfg(test)]
-use crate::chart_analyzer::{Cost, analyze_single_chart};
+use crate::chart_analyzer::{Cost, MAX_COST, SETTINGS, analyze_chart, analyze_single_chart};
 use crate::cma_es;
-use ddr_footing::analysis::{self, ARROW_NAMES, analyze_args, analyze_usage, foot_name, option};
+use ddr_footing::analysis::{self, analyze_args, analyze_usage};
+#[cfg(test)]
+use ddr_footing::analysis::{ARROW_NAMES, foot_name, option};
 use crate::cost_fit::{self, COLUMNS, SCORED, Sheet};
 use crate::dataset::{Dataset, scramble, shuffle};
 use crate::device::DevicePreference;
 use crate::model::{Activation, ModelConfig};
 use crate::pca::Pca;
-use crate::sim_loader::{ChartDifficulty, Note, SimFile, SingleChart, StepChart, simfiles_in};
+use crate::sim_loader::{ChartDifficulty, SimFile, SingleChart, StepChart, simfiles_in};
 use crate::stats_cache::{StatsCache, analyzer_fingerprint};
 use crate::train::{self, Split, TrainedModel, TrainingConfig};
 use crate::trees::{TrainedTrees, TreesConfig};
