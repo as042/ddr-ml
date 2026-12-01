@@ -16,15 +16,12 @@ use burn::prelude::*;
 use serde::{Deserialize, Serialize};
 
 use crate::chart_analyzer::{
-    COSTS, ChartStatistics, Costs, Foot, FootedSegment, Settings, Source, Technique, analyze_singles, foot_arrows, foot_chart,
-    footing_segments,
+    COSTS, ChartStatistics, Costs, Foot, FootedSegment, Settings, Source, Technique,
+    analyze_singles, foot_arrows, foot_chart, footing_segments,
 };
 #[cfg(test)]
 use crate::chart_analyzer::{Cost, MAX_COST, SETTINGS, analyze_chart, analyze_single_chart};
 use crate::cma_es;
-use ddr_footing::analysis::{self, analyze_args, analyze_usage};
-#[cfg(test)]
-use ddr_footing::analysis::{ARROW_NAMES, foot_name, option};
 use crate::cost_fit::{self, COLUMNS, SCORED, Sheet};
 use crate::dataset::{Dataset, scramble, shuffle};
 use crate::device::DevicePreference;
@@ -34,6 +31,9 @@ use crate::sim_loader::{ChartDifficulty, SimFile, SingleChart, StepChart, simfil
 use crate::stats_cache::{StatsCache, analyzer_fingerprint};
 use crate::train::{self, Split, TrainedModel, TrainingConfig};
 use crate::trees::{TrainedTrees, TreesConfig};
+use ddr_footing::analysis::{self, analyze_args, analyze_usage};
+#[cfg(test)]
+use ddr_footing::analysis::{ARROW_NAMES, foot_name, option};
 
 const CACHE_FILE: &str = "artifacts/stats_cache.json";
 /// Saved models are folders in here.
@@ -1004,8 +1004,21 @@ pub fn analyze(args: &[String]) -> Result<(), Box<dyn Error>> {
 }
 
 /// `analysis::analysis_json`, with this program's analyzer fingerprint.
-fn analysis_json(sim: &SimFile, difficulty: &str, costs: &Costs, settings: &Settings, footing: bool) -> Result<String, String> {
-    analysis::analysis_json(sim, difficulty, costs, settings, footing, analyzer_fingerprint())
+fn analysis_json(
+    sim: &SimFile,
+    difficulty: &str,
+    costs: &Costs,
+    settings: &Settings,
+    footing: bool,
+) -> Result<String, String> {
+    analysis::analysis_json(
+        sim,
+        difficulty,
+        costs,
+        settings,
+        footing,
+        analyzer_fingerprint(),
+    )
 }
 
 /// The spreadsheet folder DDR A3 is in.

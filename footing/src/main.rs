@@ -31,5 +31,12 @@ fn run(args: &[String]) -> Result<String, String> {
     } else {
         SimFile::from_file(given.simfile).map_err(|e| format!("{}: {e}", given.simfile))?
     };
-    analysis_json(&sim, given.difficulty, &given.costs, &given.settings, given.footing, ddr_footing::fingerprint())
+    analysis_json(
+        &sim,
+        given.difficulty,
+        &given.costs,
+        &given.settings,
+        given.footing,
+        ddr_footing::fingerprint(),
+    )
 }

@@ -5,7 +5,10 @@ use std::fmt::Write as _;
 
 use serde::Serialize;
 
-use crate::chart_analyzer::{AnalyzedSegment, COSTS, Costs, Foot, MAX_COST, SETTINGS, Settings, Source, Technique, analyze_chart};
+use crate::chart_analyzer::{
+    AnalyzedSegment, COSTS, Costs, Foot, MAX_COST, SETTINGS, Settings, Source, Technique,
+    analyze_chart,
+};
 use crate::sim_loader::{ChartDifficulty, Note, SimFile, SingleChart, StepChart};
 
 /// A cost's or setting's option: `--jack-base` for "jack base".

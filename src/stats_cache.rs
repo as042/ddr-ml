@@ -23,7 +23,10 @@ use ddr_footing::fnv1a;
 /// cached entry out of date.
 pub fn analyzer_fingerprint() -> u64 {
     let hash = ddr_footing::fingerprint_from(FNV_OFFSET_BASIS);
-    fnv1a(fnv1a(hash, b"stats_cache.rs"), include_str!("stats_cache.rs").as_bytes())
+    fnv1a(
+        fnv1a(hash, b"stats_cache.rs"),
+        include_str!("stats_cache.rs").as_bytes(),
+    )
 }
 
 const FNV_OFFSET_BASIS: u64 = 0xcbf29ce484222325;

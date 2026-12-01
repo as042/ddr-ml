@@ -12,15 +12,42 @@ pub mod sim_loader;
 pub const SOURCES: [(&str, &str); 11] = [
     ("sim_loader.rs", include_str!("sim_loader.rs")),
     ("chart_analyzer.rs", include_str!("chart_analyzer.rs")),
-    ("chart_analyzer/counts.rs", include_str!("chart_analyzer/counts.rs")),
-    ("chart_analyzer/compression.rs", include_str!("chart_analyzer/compression.rs")),
-    ("chart_analyzer/radar.rs", include_str!("chart_analyzer/radar.rs")),
-    ("chart_analyzer/technique.rs", include_str!("chart_analyzer/technique.rs")),
-    ("chart_analyzer/sequences.rs", include_str!("chart_analyzer/sequences.rs")),
-    ("chart_analyzer/statistics.rs", include_str!("chart_analyzer/statistics.rs")),
-    ("chart_analyzer/footing.rs", include_str!("chart_analyzer/footing.rs")),
-    ("chart_analyzer/footing/patterns.rs", include_str!("chart_analyzer/footing/patterns.rs")),
-    ("chart_analyzer/footing/moves.rs", include_str!("chart_analyzer/footing/moves.rs")),
+    (
+        "chart_analyzer/counts.rs",
+        include_str!("chart_analyzer/counts.rs"),
+    ),
+    (
+        "chart_analyzer/compression.rs",
+        include_str!("chart_analyzer/compression.rs"),
+    ),
+    (
+        "chart_analyzer/radar.rs",
+        include_str!("chart_analyzer/radar.rs"),
+    ),
+    (
+        "chart_analyzer/technique.rs",
+        include_str!("chart_analyzer/technique.rs"),
+    ),
+    (
+        "chart_analyzer/sequences.rs",
+        include_str!("chart_analyzer/sequences.rs"),
+    ),
+    (
+        "chart_analyzer/statistics.rs",
+        include_str!("chart_analyzer/statistics.rs"),
+    ),
+    (
+        "chart_analyzer/footing.rs",
+        include_str!("chart_analyzer/footing.rs"),
+    ),
+    (
+        "chart_analyzer/footing/patterns.rs",
+        include_str!("chart_analyzer/footing/patterns.rs"),
+    ),
+    (
+        "chart_analyzer/footing/moves.rs",
+        include_str!("chart_analyzer/footing/moves.rs"),
+    ),
 ];
 
 const FNV_OFFSET_BASIS: u64 = 0xcbf29ce484222325;
@@ -38,7 +65,9 @@ pub fn fnv1a(mut hash: u64, bytes: &[u8]) -> u64 {
 
 /// A hash of `SOURCES`, carried on from `hash`.
 pub fn fingerprint_from(hash: u64) -> u64 {
-    SOURCES.iter().fold(hash, |hash, (path, source)| fnv1a(fnv1a(hash, path.as_bytes()), source.as_bytes()))
+    SOURCES.iter().fold(hash, |hash, (path, source)| {
+        fnv1a(fnv1a(hash, path.as_bytes()), source.as_bytes())
+    })
 }
 
 /// A hash of `SOURCES`: the same analyzer source gives the same statistics.
