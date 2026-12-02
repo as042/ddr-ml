@@ -16,43 +16,20 @@ use serde::{Deserialize, Serialize};
 
 use crate::chart_analyzer::{AnalyzedChart, analyze_singles};
 use crate::sim_loader::{SimFile, simfile_path};
+use ddr_footing::fnv1a;
 
-/// The source files that decide a simfile's statistics, with their paths from `src/`. Any change
-/// to them, even to a comment, makes every cached entry out of date.
-const FINGERPRINTED: [(&str, &str); 12] = [
-    ("sim_loader.rs", include_str!("sim_loader.rs")),
-    ("chart_analyzer.rs", include_str!("chart_analyzer.rs")),
-    ("chart_analyzer/counts.rs", include_str!("chart_analyzer/counts.rs")),
-    ("chart_analyzer/compression.rs", include_str!("chart_analyzer/compression.rs")),
-    ("chart_analyzer/radar.rs", include_str!("chart_analyzer/radar.rs")),
-    ("chart_analyzer/technique.rs", include_str!("chart_analyzer/technique.rs")),
-    ("chart_analyzer/sequences.rs", include_str!("chart_analyzer/sequences.rs")),
-    ("chart_analyzer/statistics.rs", include_str!("chart_analyzer/statistics.rs")),
-    ("chart_analyzer/footing.rs", include_str!("chart_analyzer/footing.rs")),
-    ("chart_analyzer/footing/patterns.rs", include_str!("chart_analyzer/footing/patterns.rs")),
-    ("chart_analyzer/footing/moves.rs", include_str!("chart_analyzer/footing/moves.rs")),
-    ("stats_cache.rs", include_str!("stats_cache.rs")),
-];
+/// A hash of the source files that decide a chart's statistics: the footing crate's
+/// (`ddr_footing::SOURCES`), then this one. Any change to them, even to a comment, makes every
+/// cached entry out of date.
+pub fn analyzer_fingerprint() -> u64 {
+    let hash = ddr_footing::fingerprint_from(FNV_OFFSET_BASIS);
+    fnv1a(
+        fnv1a(hash, b"stats_cache.rs"),
+        include_str!("stats_cache.rs").as_bytes(),
+    )
+}
 
 const FNV_OFFSET_BASIS: u64 = 0xcbf29ce484222325;
-const FNV_PRIME: u64 = 0x100000001b3;
-
-/// 64-bit FNV-1a, continuing from `hash`. These hashes are saved, and std's hasher can change
-/// between Rust releases.
-fn fnv1a(mut hash: u64, bytes: &[u8]) -> u64 {
-    for &byte in bytes {
-        hash ^= byte as u64;
-        hash = hash.wrapping_mul(FNV_PRIME);
-    }
-    hash
-}
-
-/// A hash of the source files that decide a chart's statistics.
-pub fn analyzer_fingerprint() -> u64 {
-    FINGERPRINTED
-        .iter()
-        .fold(FNV_OFFSET_BASIS, |hash, (path, source)| fnv1a(fnv1a(hash, path.as_bytes()), source.as_bytes()))
-}
 
 /// A simfile's cache key: a hash of its contents, as 16 hex digits.
 fn key(content: &str) -> String {
@@ -314,8 +291,9 @@ mod tests {
     #[test]
     fn fingerprints_all_the_analyzer() {
         // Every analyzer file must be listed, each under the path it's included from.
-        let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
-        let mut expected: Vec<String> = ["sim_loader.rs", "chart_analyzer.rs", "stats_cache.rs"].map(String::from).into();
+        // They're the footing crate's, and analyzer_fingerprint adds this file to them.
+        let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("footing/src");
+        let mut expected: Vec<String> = ["sim_loader.rs", "chart_analyzer.rs"].map(String::from).into();
         let mut folders = vec![src.join("chart_analyzer")];
         while let Some(folder) = folders.pop() {
             for entry in fs::read_dir(folder).unwrap() {
@@ -328,10 +306,10 @@ mod tests {
             }
         }
         expected.sort();
-        let mut listed: Vec<String> = FINGERPRINTED.iter().map(|(path, _)| path.to_string()).collect();
+        let mut listed: Vec<String> = ddr_footing::SOURCES.iter().map(|(path, _)| path.to_string()).collect();
         listed.sort();
         assert_eq!(listed, expected);
-        for (path, source) in FINGERPRINTED {
+        for (path, source) in ddr_footing::SOURCES {
             assert_eq!(fs::read_to_string(src.join(path)).unwrap(), source, "{path}");
         }
     }

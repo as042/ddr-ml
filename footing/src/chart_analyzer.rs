@@ -9,7 +9,6 @@ mod technique;
 use serde::{Deserialize, Serialize};
 
 use crate::sim_loader::{BPMChange, ChartDifficulty, Measure, Note, SimFile, SingleChart, StepChart, Stop};
-#[cfg(test)]
 pub use footing::{Cost, TEST_COSTS};
 pub use footing::{COSTS, Costs, Events, Foot, MAX_COST, Solution};
 pub use statistics::ChartStatistics;
@@ -540,7 +539,7 @@ mod tests {
     /// Loads a file in `test_resources/`. The `*_stats.sm` fixtures come from
     /// `make_test_simfiles.py`, and each one's header comment tabulates the expected values.
     pub(super) fn load(file: &str) -> SimFile {
-        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("test_resources").join(file);
+        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_resources").join(file);
         SimFile::from_file(&path).unwrap_or_else(|e| panic!("failed to load {}: {e}", path.display()))
     }
 
