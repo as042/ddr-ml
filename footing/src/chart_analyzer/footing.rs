@@ -277,7 +277,6 @@ pub const COSTS: Costs = Costs {
 };
 
 /// The costs the tests were written with, so that changing `COSTS` doesn't change what they expect.
-#[cfg(test)]
 pub const TEST_COSTS: Costs = Costs {
     jack: Cost { base: 0.0, speed: 3.0 },
     vertical_footswitch: Cost { base: 3.0, speed: 1.0 },
@@ -545,12 +544,10 @@ impl Solution {
         self.occurrences.iter().filter(move |occurrence| occurrence.note == note)
     }
 
-    #[cfg(test)]
     pub fn of(&self, technique: Technique) -> impl Iterator<Item = &Occurrence> {
         self.occurrences.iter().filter(move |occurrence| occurrence.technique == technique)
     }
 
-    #[cfg(test)]
     pub fn count(&self, technique: Technique) -> usize {
         self.of(technique).count()
     }

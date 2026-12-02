@@ -1,0 +1,12 @@
+[build-system]
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
+
+[project]
+name = "ddr-footing"
+version = "0.1.0"
+description = "Python bindings for ddr-footing"
+requires-python = ">=3.10"
+
+[tool.maturin]
+module-name = "ddr_footing"

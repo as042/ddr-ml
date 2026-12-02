@@ -91,7 +91,7 @@ pub enum Note {
 
 /// `path` itself, or for a song folder, the simfile in it named after the folder: its `.ssc`,
 /// or else its `.sm`, as StepMania picks.
-pub(crate) fn simfile_path(path: impl AsRef<Path>) -> io::Result<PathBuf> {
+pub fn simfile_path(path: impl AsRef<Path>) -> io::Result<PathBuf> {
     let mut file_path = None;
     if path.as_ref().is_dir() {
         let abs_dir = path.as_ref().canonicalize()?;
@@ -121,7 +121,7 @@ pub(crate) fn simfile_path(path: impl AsRef<Path>) -> io::Result<PathBuf> {
 
 /// A song folder's simfiles in name order: its `.ssc` files, or else its `.sm` files. StepMania
 /// reads the `.ssc` first, and a folder with both usually has the same song in each.
-pub(crate) fn simfiles_in(folder: &Path) -> io::Result<Vec<PathBuf>> {
+pub fn simfiles_in(folder: &Path) -> io::Result<Vec<PathBuf>> {
     let mut files = Vec::new();
     for entry in fs::read_dir(folder)? {
         files.push(entry?.path());
@@ -437,7 +437,7 @@ mod tests {
     /// Loads a file or song folder from `test_resources/`. The valid ones come from
     /// `make_test_simfiles.py`.
     fn load(name: &str) -> SimFile {
-        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("test_resources").join(name);
+        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_resources").join(name);
         SimFile::from_file(&path).unwrap_or_else(|e| panic!("failed to load {}: {e}", path.display()))
     }
 
@@ -547,7 +547,7 @@ mod tests {
     fn loads_a_song_folder_with_its_audio_and_images() {
         let folder = std::env::temp_dir().join(format!("ddr-trainer-song-folder-{}", std::process::id())).join("Song");
         fs::create_dir_all(&folder).unwrap();
-        let resources = Path::new(env!("CARGO_MANIFEST_DIR")).join("test_resources");
+        let resources = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_resources");
         fs::copy(resources.join("chart_stats.sm"), folder.join("Song.SM")).unwrap();
         // Named after the folder too, and not text
         for other in ["Song.avi", "Song.ogg", "Song.png", "Song-jacket.png"] {
@@ -589,7 +589,7 @@ mod tests {
     fn reads_either_format_whatever_the_file_is_called() {
         let dir = std::env::temp_dir().join(format!("ddr-trainer-swapped-{}", std::process::id()));
         fs::create_dir_all(&dir).unwrap();
-        let resources = Path::new(env!("CARGO_MANIFEST_DIR")).join("test_resources");
+        let resources = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_resources");
         fs::copy(resources.join("Split Timing/Split Timing.ssc"), dir.join("ssc.sm")).unwrap();
         fs::copy(resources.join("Feature Test/Feature Test.sm"), dir.join("sm.ssc")).unwrap();
         let (ssc, sm) = (SimFile::from_file(dir.join("ssc.sm")), SimFile::from_file(dir.join("sm.ssc")));
@@ -607,7 +607,7 @@ mod tests {
     fn loads_a_song_folders_ssc_over_its_sm() {
         let folder = std::env::temp_dir().join(format!("ddr-trainer-both-formats-{}", std::process::id())).join("Song");
         fs::create_dir_all(&folder).unwrap();
-        let resources = Path::new(env!("CARGO_MANIFEST_DIR")).join("test_resources");
+        let resources = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_resources");
         fs::copy(resources.join("chart_stats.sm"), folder.join("Song.sm")).unwrap();
         fs::copy(resources.join("Split Timing/Split Timing.ssc"), folder.join("Song.SSC")).unwrap();
         let loaded = SimFile::from_file(&folder);
@@ -666,7 +666,7 @@ mod tests {
     ];
 
     fn load_error(name: &str) -> io::Error {
-        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("test_resources").join(name);
+        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_resources").join(name);
         SimFile::from_file(&path).err().unwrap_or_else(|| panic!("{name} loaded, but it should have failed"))
     }
 
@@ -679,7 +679,7 @@ mod tests {
         }
 
         // Every file in invalid/ must be listed above
-        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("test_resources/invalid");
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_resources/invalid");
         let mut files: Vec<String> = fs::read_dir(dir)
             .unwrap()
             .map(|entry| entry.unwrap().path())

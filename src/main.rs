@@ -6,8 +6,6 @@ mod model;
 mod pca;
 mod train;
 mod trees;
-mod sim_loader;
-mod chart_analyzer;
 mod cma_es;
 mod cost_fit;
 mod stats_cache;
@@ -17,6 +15,8 @@ mod tools;
 mod tests;
 
 use std::{error::Error, process::ExitCode};
+
+use ddr_footing::{chart_analyzer, sim_loader};
 
 const USAGE: &str = "\
 usage: ddr-trainer <tool> [arguments]

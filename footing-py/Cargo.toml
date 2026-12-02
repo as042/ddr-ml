@@ -1,0 +1,16 @@
+[package]
+name = "ddr-footing-py"
+version = "0.1.0"
+edition = "2024"
+description = "Python bindings for ddr-footing"
+
+[lib]
+name = "ddr_footing_py"
+crate-type = ["cdylib"]
+# test_ddr_footing.py tests it from Python, since a Rust test binary would need libpython to link.
+test = false
+doctest = false
+
+[dependencies]
+ddr-footing = { path = "../footing" }
+pyo3 = { version = "0.30", features = ["abi3-py310", "extension-module"] }
